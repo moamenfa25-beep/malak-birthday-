@@ -20,6 +20,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  overflow-x: hidden;
 }
 
 .page {
@@ -31,6 +32,8 @@ body {
   background: #ffffff18;
   border: 1px solid #ffffff35;
   box-shadow: 0 10px 40px #0004;
+  position: relative;
+  z-index: 2;
 }
 
 .page.active { display: block; }
@@ -49,16 +52,13 @@ button {
   color: #44253b;
 }
 
-button:hover { background: white; }
-
 #yes {
-  position: absolute;
+  position: fixed;
+  z-index: 5;
   background: #e9a5b8;
 }
 
-#no {
-  background: #f5c3dc;
-}
+#no { background: #f5c3dc; }
 
 input {
   width: 90%;
@@ -88,37 +88,55 @@ input {
   margin: 15px;
 }
 
-#messages {
+.falling {
   position: fixed;
-  top: 10px;
-  left: 10px;
-  font-size: 28px;
+  top: -60px;
+  z-index: 10;
   pointer-events: none;
+  animation: fall linear forwards;
 }
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.7;
+  }
+}
+
+#p7 {
+  background: #25202b;
+  border: 1px solid #ffffff40;
+}
+
+#p7 p {
+  line-height: 2.1;
+  font-size: 17px;
+}
+
 </style>
 </head>
 
 <body>
 
-<div id="messages"></div>
-
 <!-- الصفحة الأولى -->
 <section class="page active" id="p1">
 <h1>قبل ما نكمل...</h1>
 <p>بدي أسألك سؤال مهم جداً، جاهزة؟</p>
-<button onclick="go(2)">جاهزة ❤️</button>
+<button onclick="go(2)">جاهزة</button>
 </section>
 
+<!-- السؤال -->
 <section class="page" id="p2">
 <h1>هل تكرهيني؟</h1>
-<p>اختاري بصراحة 😂</p>
+<p>اختاري بصراحة</p>
 <button id="no" onclick="go(3)">بحبك ❤️</button>
 <button id="yes" onclick="runAway()">نعم</button>
 </section>
 
-<!-- صفحة الاعتذار -->
+<!-- المعايدة -->
 <section class="page" id="p3">
 <h1>كل عام وأنتِ بخير ❤️</h1>
+<p>🍰</p>
 <p>
 أولاً آسف في كل مرة إني زعلتك،
 وحتى لو تكرهيني أو لا، جيت أقولك كل عام وأنتِ بخير.
@@ -149,75 +167,115 @@ input {
 <!-- كلمة السر -->
 <section class="page" id="p5">
 <h1>قربنا نخلص...</h1>
-<p>اكتبي الباسورد أولاً ❤️</p>
+<p>اكتبي الباسورد أولاً</p>
 
 <input id="password" type="text" placeholder="كلمة السر">
 
 <br>
 <button onclick="checkPassword()">دخول</button>
 
-<p>لو مش متذكراها اضغطي البطة 🦆</p>
+<p>لو مش متذكراها اضغطي البطة</p>
 
 <a id="duck" href="FACEBOOK_LINK" target="_blank">🦆</a>
 
 <p id="error"></p>
 </section>
 
-<!-- التسجيل الصوتي -->
+<!-- التسجيل -->
 <section class="page" id="p6">
-<h1>رسالة صوتية 🎙️</h1>
+<h1>رسالة صوتية</h1>
 <p>في كلام عايز أقوله ليك بصوتي.</p>
 
 <button onclick="startRecording()">ابدأ التسجيل</button>
 <button onclick="stopRecording()">إيقاف التسجيل</button>
 
-<audio id="audio" controls style="width:100%; margin-top:15px;"></audio>
+<audio id="audio" controls style="width:100%;margin-top:15px"></audio>
 
 <button onclick="go(7)">التالي</button>
 </section>
 
-<!-- الختام -->
+<!-- رسالة الوداع -->
 <section class="page" id="p7">
-<h1>آخر حاجة... ❤️</h1>
+<h1>ملاك...</h1>
 
 <p>
-اعتبريها هدية وداع، آخر هدية مني ليك.
-ما تنسيني وسامحيني على كل شي كان.
-سنة جميلة معك.
+ملاك تعرفت عليك لي سنة و في السنة دي حاولت كتير اتقرب و ارضيك و ما بكذب اني غلطت بس ما ندمان على معرفتي عليك و ابدا ما كنت بقصد اذيك و كنت بتمنى علاقتنا ما تخلص بالصورة دي و تكرهيني بسس قدر الله ماشاء فعل و سوووو فاكيو مح و باي....
 </p>
 
-<h1>خلصت! ❤️</h1>
+<button onclick="go(8)">التالي</button>
+</section>
+
+<!-- النهاية -->
+<section class="page" id="p8">
+<h1>خلصت!</h1>
+<p>
+اعتبريها هدية وداع آخر هدية مني ليك.
+ما تنسيني وسامحيني على كل شي.
+كانت سنة جميلة معك.
+</p>
 </section>
 
 <script>
+
+let rainTimer;
+
 function go(number) {
   document.querySelectorAll(".page").forEach(p => {
     p.classList.remove("active");
   });
 
   document.getElementById("p" + number).classList.add("active");
+
+  clearInterval(rainTimer);
+
+  if (number === 3) {
+    startRain(["🍰","🎂","🍰","🎂"], 300);
+  }
+
+  if (number === 7) {
+    startRain(["🫂"], 450);
+  }
+}
+
+function startRain(emojis, speed) {
+  clearInterval(rainTimer);
+
+  rainTimer = setInterval(() => {
+    const item = document.createElement("div");
+    item.className = "falling";
+    item.textContent = emojis[
+      Math.floor(Math.random() * emojis.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (22 + Math.random() * 25) + "px";
+    item.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 6500);
+  }, speed);
 }
 
 function runAway() {
   const btn = document.getElementById("yes");
 
-  btn.style.left = Math.random() * 65 + 10 + "%";
-  btn.style.top = Math.random() * 65 + 15 + "%";
+  btn.style.left = Math.random() * 75 + 10 + "vw";
+  btn.style.top = Math.random() * 75 + 10 + "vh";
 
-  document.getElementById("messages").innerHTML += " 🖕🏻";
+  startRain(["🖕🏻"], 180);
 }
 
 function checkPassword() {
   const password = document.getElementById("password").value;
 
-  // سنضع كلمة السر الحقيقية لاحقاً
-  const correctPassword = "اكتب_اول_جملة_هنا";
+  const correctPassword = "ملاكي عيونك كرشوني وانا معندي كرش";
 
-  if (password === correctPassword) {
+  if (password.trim() === correctPassword) {
     go(6);
   } else {
     document.getElementById("error").textContent =
-      "غلط! حاولي تتذكري 😂";
+      "كلمة السر غير صحيحة";
   }
 }
 
@@ -254,6 +312,7 @@ function stopRecording() {
     recorder.stop();
   }
 }
+
 </script>
 
 </body>
