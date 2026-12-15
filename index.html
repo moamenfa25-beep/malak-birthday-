@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد ملاك ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#21152e,#563451,#a16b85);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 20px;
+  border-radius: 25px;
+  background: #ffffff18;
+  border: 1px solid #ffffff35;
+  box-shadow: 0 10px 40px #0004;
+}
+
+.page.active { display: block; }
+
+h1 { font-size: 27px; }
+p { font-size: 18px; line-height: 1.9; }
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 28px;
+  margin: 10px;
+  font-size: 17px;
+  cursor: pointer;
+  background: #f5c3dc;
+  color: #44253b;
+}
+
+button:hover { background: white; }
+
+#yes {
+  position: absolute;
+  background: #e9a5b8;
+}
+
+#no {
+  background: #f5c3dc;
+}
+
+input {
+  width: 90%;
+  padding: 14px;
+  border-radius: 15px;
+  border: none;
+  text-align: center;
+  font-size: 17px;
+  margin: 15px 0;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.photos img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+#duck {
+  font-size: 65px;
+  display: block;
+  text-decoration: none;
+  margin: 15px;
+}
+
+#messages {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  font-size: 28px;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="messages"></div>
+
+<!-- الصفحة الأولى -->
+<section class="page active" id="p1">
+<h1>قبل ما نكمل...</h1>
+<p>بدي أسألك سؤال مهم جداً، جاهزة؟</p>
+<button onclick="go(2)">جاهزة ❤️</button>
+</section>
+
+<section class="page" id="p2">
+<h1>هل تكرهيني؟</h1>
+<p>اختاري بصراحة 😂</p>
+<button id="no" onclick="go(3)">بحبك ❤️</button>
+<button id="yes" onclick="runAway()">نعم</button>
+</section>
+
+<!-- صفحة الاعتذار -->
+<section class="page" id="p3">
+<h1>كل عام وأنتِ بخير ❤️</h1>
+<p>
+أولاً آسف في كل مرة إني زعلتك،
+وحتى لو تكرهيني أو لا، جيت أقولك كل عام وأنتِ بخير.
+مهما سويت ما حأسويلك هدية تكفيك.
+</p>
+<button onclick="go(4)">التالي</button>
+</section>
+
+<!-- الذكريات -->
+<section class="page" id="p4">
+<h1>ذكرياتنا ❤️</h1>
+
+<div class="photos">
+<img src="photo1.jpg" alt="صورتنا الأولى">
+<img src="photo2.jpg" alt="صورتنا الثانية">
+<img src="photo3.jpg" alt="صورتنا الثالثة">
+<img src="photo4.jpg" alt="صورتنا الرابعة">
+</div>
+
+<p>
+هديتي ليك هي الأيام الجميلة والذكريات اللي عشناها سوا،
+بغض النظر عن مشاكلنا.
+</p>
+
+<button onclick="go(5)">التالي</button>
+</section>
+
+<!-- كلمة السر -->
+<section class="page" id="p5">
+<h1>قربنا نخلص...</h1>
+<p>اكتبي الباسورد أولاً ❤️</p>
+
+<input id="password" type="text" placeholder="كلمة السر">
+
+<br>
+<button onclick="checkPassword()">دخول</button>
+
+<p>لو مش متذكراها اضغطي البطة 🦆</p>
+
+<a id="duck" href="FACEBOOK_LINK" target="_blank">🦆</a>
+
+<p id="error"></p>
+</section>
+
+<!-- التسجيل الصوتي -->
+<section class="page" id="p6">
+<h1>رسالة صوتية 🎙️</h1>
+<p>في كلام عايز أقوله ليك بصوتي.</p>
+
+<button onclick="startRecording()">ابدأ التسجيل</button>
+<button onclick="stopRecording()">إيقاف التسجيل</button>
+
+<audio id="audio" controls style="width:100%; margin-top:15px;"></audio>
+
+<button onclick="go(7)">التالي</button>
+</section>
+
+<!-- الختام -->
+<section class="page" id="p7">
+<h1>آخر حاجة... ❤️</h1>
+
+<p>
+اعتبريها هدية وداع، آخر هدية مني ليك.
+ما تنسيني وسامحيني على كل شي كان.
+سنة جميلة معك.
+</p>
+
+<h1>خلصت! ❤️</h1>
+</section>
+
+<script>
+function go(number) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById("p" + number).classList.add("active");
+}
+
+function runAway() {
+  const btn = document.getElementById("yes");
+
+  btn.style.left = Math.random() * 65 + 10 + "%";
+  btn.style.top = Math.random() * 65 + 15 + "%";
+
+  document.getElementById("messages").innerHTML += " 🖕🏻";
+}
+
+function checkPassword() {
+  const password = document.getElementById("password").value;
+
+  // سنضع كلمة السر الحقيقية لاحقاً
+  const correctPassword = "اكتب_اول_جملة_هنا";
+
+  if (password === correctPassword) {
+    go(6);
+  } else {
+    document.getElementById("error").textContent =
+      "غلط! حاولي تتذكري 😂";
+  }
+}
+
+let recorder;
+let chunks = [];
+
+async function startRecording() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    chunks = [];
+    recorder = new MediaRecorder(stream);
+
+    recorder.ondataavailable = e => chunks.push(e.data);
+
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, {type: "audio/webm"});
+      document.getElementById("audio").src =
+        URL.createObjectURL(blob);
+
+      stream.getTracks().forEach(track => track.stop());
+    };
+
+    recorder.start();
+  } catch (error) {
+    alert("لم نتمكن من تشغيل المايكروفون.");
+  }
+}
+
+function stopRecording() {
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+  }
+}
+</script>
+
+</body>
+</html>
